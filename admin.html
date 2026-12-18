@@ -1,0 +1,304 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AGM'26 gate · Admin</title>
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#070b09">
+<link rel="icon" href="assets/icon.png">
+<link rel="stylesheet" href="style.css">
+<style>
+.top{position:sticky;top:0;z-index:5;background:#070b09ee;backdrop-filter:blur(8px);border-bottom:1px solid var(--line);padding:10px 16px}
+.top .in{width:min(760px,100%);margin:0 auto;display:flex;align-items:center;gap:12px}
+.top img{width:40px;height:auto}
+.top h1{font-size:26px;flex:1}
+.top .who{font-size:13px;color:var(--mute);text-align:right}
+.top .who button{min-height:32px;font-size:14px;padding:6px 10px;margin-top:2px}
+.main{width:min(760px,100%);margin:0 auto;padding:16px 16px 60px}
+.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.stat{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:12px}
+.stat b{display:block;font:800 italic 40px/1 var(--d)}
+.stat span{font:600 13px/1 var(--d);letter-spacing:.1em;text-transform:uppercase;color:var(--mute)}
+.bar{height:8px;border-radius:9px;background:#18231c;margin:12px 0 16px;overflow:hidden}
+.bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,#3e9a62,#8fe0aa);transition:width .4s}
+.scan{width:100%;min-height:76px;font-size:32px}
+.tools{display:flex;gap:10px;margin:16px 0 10px}
+.tools input{flex:1}
+.filters{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px}
+.filters button{min-height:40px;font-size:16px;padding:8px 12px;background:#16211a;color:var(--ink);border:1px solid #2d3f33}
+.filters button[aria-pressed=true]{background:#2f7a4c;border-color:var(--green);color:#fff}
+#list{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+#list button{all:unset;box-sizing:border-box;width:100%;cursor:pointer;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 10px;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:12px 14px}
+#list button:focus-visible{outline:3px solid var(--green)}
+#list .nm{font-weight:700}
+#list .sub{grid-column:1/-1;font-size:13px;color:var(--mute)}
+#list .chips{display:flex;gap:6px;justify-content:flex-end;flex-wrap:wrap}
+#list .empty{color:var(--mute);text-align:center;padding:20px}
+.sync{font-size:12px;color:var(--mute);text-align:right;margin-top:6px}
+/* scanner */
+#scanner{position:fixed;inset:0;z-index:20;background:#000;display:flex;flex-direction:column}
+#scanner video{flex:1;width:100%;min-height:0;object-fit:cover}
+#scanner .vf{position:absolute;left:50%;top:44%;width:min(70vw,340px);aspect-ratio:1;transform:translate(-50%,-50%);border:4px solid #8fe0aa;border-radius:22px;box-shadow:0 0 0 100vmax #0007}
+#scanner .bot{padding:16px;display:grid;gap:10px;background:#070b09}
+#scanner .hint{position:absolute;left:0;right:0;top:12px;text-align:center;font:600 18px/1.3 var(--d);letter-spacing:.08em;text-transform:uppercase;color:#fff;text-shadow:0 2px 8px #000}
+/* verdict */
+#verdict{position:fixed;inset:0;z-index:30;background:var(--bg);overflow:auto}
+#vBand{padding:28px 18px 22px;text-align:center;color:#fff}
+#vBand h2{font-size:clamp(56px,17vw,96px)}
+#vBand p{margin:8px 0 0;font-size:17px;font-weight:600}
+#vBand.go{background:linear-gradient(180deg,#27a35c,#1a6b3d)}
+#vBand.stop{background:linear-gradient(180deg,#d94a3a,#8f2a20)}
+#vBand.wait{background:linear-gradient(180deg,#e0a52a,#9a6a0c)}
+#vBand.none{background:linear-gradient(180deg,#5d6b64,#39433e)}
+.vBody{width:min(560px,100%);margin:0 auto;padding:18px 16px 40px}
+.vBody dl{display:grid;grid-template-columns:auto minmax(0,1fr);gap:8px 14px;margin:0 0 18px;font-size:17px}
+.vBody dt{font:600 14px/1.6 var(--d);letter-spacing:.1em;text-transform:uppercase;color:var(--mute)}
+.vBody dd{margin:0;font-weight:600;overflow-wrap:anywhere}
+.vBody .acts{display:grid;gap:10px}
+#login{max-width:420px;margin:0 auto}
+</style>
+</head>
+<body>
+
+<!-- login -->
+<main class="wrap" id="loginView">
+  <header class="brand">
+    <img src="assets/crest.webp" alt="NSU Games and Sports Club crest" width="124" height="129">
+    <p class="club">NSUSC · AGM’26</p>
+    <h1 class="metal">Gate admin</h1>
+  </header>
+  <form class="card" id="login" novalidate>
+    <div class="field"><label for="who">Your name or gate</label><input id="who" type="text" autocomplete="nickname" placeholder="e.g. Gate 1 · Rakib"></div>
+    <div class="field"><label for="pw">Admin password</label><input id="pw" type="password" autocomplete="current-password" required></div>
+    <button class="full" id="loginBtn" type="submit">Log in</button>
+    <p class="msg" id="loginMsg" hidden></p>
+  </form>
+</main>
+
+<!-- dashboard -->
+<div id="app" hidden>
+  <header class="top"><div class="in">
+    <img src="assets/crest.webp" alt="" width="40" height="42">
+    <h1 class="metal">AGM’26 gate</h1>
+    <div class="who"><span id="me"></span><br><button class="ghost" id="logout" type="button">Log out</button></div>
+  </div></header>
+  <main class="main">
+    <div class="stats">
+      <div class="stat"><b id="nReg">–</b><span>Registered</span></div>
+      <div class="stat"><b id="nPaid">–</b><span>Paid</span></div>
+      <div class="stat"><b id="nIn">–</b><span>Checked in</span></div>
+    </div>
+    <div class="bar" aria-hidden="true"><i id="inBar"></i></div>
+    <button class="scan" id="scanBtn" type="button">Scan pass</button>
+    <p class="msg" id="msg" hidden></p>
+    <div class="tools">
+      <input id="q" type="search" placeholder="Search name or NSU ID" aria-label="Search guests">
+      <label class="btn ghost" for="shot" style="margin:0;min-height:52px">Photo</label>
+      <input id="shot" type="file" accept="image/*" capture="environment" hidden>
+    </div>
+    <div class="filters" role="group" aria-label="Filter guests">
+      <button type="button" data-f="all" aria-pressed="true">All</button>
+      <button type="button" data-f="due" aria-pressed="false">Not paid</button>
+      <button type="button" data-f="out" aria-pressed="false">Not in yet</button>
+      <button type="button" data-f="in" aria-pressed="false">Checked in</button>
+    </div>
+    <ul id="list"></ul>
+    <p class="sync" id="sync"></p>
+  </main>
+</div>
+
+<!-- scanner -->
+<div id="scanner" hidden>
+  <video id="video" playsinline muted></video>
+  <div class="vf" aria-hidden="true"></div>
+  <p class="hint">Point at the pass QR</p>
+  <div class="bot"><p class="msg" id="camMsg" hidden></p><button class="ghost full" id="closeScan" type="button">Close camera</button></div>
+</div>
+
+<!-- verdict -->
+<section id="verdict" hidden aria-live="assertive">
+  <div id="vBand" class="none"><h2 id="vWord">…</h2><p id="vNote"></p></div>
+  <div class="vBody">
+    <dl>
+      <dt>Name</dt><dd id="gName"></dd>
+      <dt>NSU ID</dt><dd id="gId"></dd>
+      <dt>Position</dt><dd id="gPos"></dd>
+      <dt>Payment</dt><dd id="gPay"></dd>
+      <dt>Check-in</dt><dd id="gIn"></dd>
+    </dl>
+    <div class="acts">
+      <button id="doIn" type="button">Check in</button>
+      <button class="warn" id="doPay" type="button">Cash received · mark paid</button>
+      <button class="ghost" id="doUndo" type="button">Undo check-in</button>
+      <p class="msg" id="vMsg" hidden></p>
+      <button id="next" type="button">Scan next</button>
+      <button class="ghost" id="toList" type="button">Back to list</button>
+    </div>
+  </div>
+</section>
+
+<script src="config.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/jsqr@1.4.0/dist/jsQR.js"></script>
+<script>
+{
+const C = window.GATE, $ = id => document.getElementById(id), KEY = 'nsusc-agm26-admin';
+let S = null, guests = [], byTok = new Map(), filt = 'all', cur = null, stream = null, poll = null;
+try { S = JSON.parse(localStorage.getItem(KEY) || 'null'); if (S && S.exp < Date.now()) S = null; } catch (e) { S = null; }
+
+const show = (el, on) => { $(el).hidden = !on; };
+const say = (id, t, ok) => { const m = $(id); m.textContent = t || ''; m.hidden = !t; m.className = 'msg' + (ok ? ' ok' : ''); };
+const time = t => t ? new Date(t).toLocaleTimeString([], { hour: 'numeric', minute: '2-digit' }) : '';
+const tokenOf = s => { const m = String(s || '').match(/#p-([a-z0-9]{6,20})\b/i) || String(s || '').match(/^([a-z2-9]{10})$/i); return m ? m[1].toLowerCase() : null; };
+
+async function api(action, data) {
+  if (!C.API_URL || C.API_URL.indexOf('http') !== 0) throw new Error('This site is not connected yet: put the Apps Script URL in config.js.');
+  const r = await fetch(C.API_URL, { method: 'POST', body: JSON.stringify(Object.assign({ action, session: S && S.session }, data)) });
+  const j = await r.json();
+  if (j.auth === false) { logout('Your login expired. Log in again.'); throw new Error('auth'); }
+  return j;
+}
+
+/* ---------- login ---------- */
+$('login').onsubmit = async e => {
+  e.preventDefault(); say('loginMsg', '');
+  const b = $('loginBtn'); b.disabled = true; b.textContent = 'Checking…';
+  try {
+    const r = await api('login', { password: $('pw').value, name: $('who').value.trim() || 'Admin' });
+    if (!r.ok) { say('loginMsg', r.error || 'Wrong password.'); return; }
+    S = { session: r.session, name: r.name, exp: r.exp };
+    try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) {}
+    $('pw').value = ''; start();
+  } catch (err) { if (err.message !== 'auth') say('loginMsg', err.message.indexOf('config') >= 0 ? err.message : 'Could not reach the server. Check the internet connection.'); }
+  finally { b.disabled = false; b.textContent = 'Log in'; }
+};
+function logout(why) {
+  S = null; try { localStorage.removeItem(KEY); } catch (e) {}
+  clearInterval(poll); stopCam(); show('app', false); show('verdict', false); show('loginView', true);
+  say('loginMsg', why || '');
+}
+$('logout').onclick = () => logout();
+
+/* ---------- list ---------- */
+function setGuests(list) { guests = list; byTok = new Map(list.map(g => [g.token, g])); render(); }
+function upsert(g) { const i = guests.findIndex(x => x.nsuId === g.nsuId); i >= 0 ? guests[i] = g : guests.push(g); byTok.set(g.token, g); render(); }
+function render() {
+  const all = guests.length, paid = guests.filter(g => g.paid).length, inn = guests.filter(g => g.in).length;
+  $('nReg').textContent = all; $('nPaid').textContent = paid; $('nIn').textContent = inn;
+  $('inBar').style.width = all ? (inn / all * 100) + '%' : 0;
+  const q = $('q').value.trim().toLowerCase(), qd = q.replace(/\D/g, '');
+  let rows = guests.slice().sort((a, b) => a.name.localeCompare(b.name));
+  if (q) rows = rows.filter(g => g.name.toLowerCase().includes(q) || (qd && g.nsuId.includes(qd)));
+  rows = rows.filter(g => filt === 'all' || (filt === 'due' && !g.paid) || (filt === 'in' && g.in) || (filt === 'out' && !g.in));
+  const ul = $('list'); ul.textContent = '';
+  if (!rows.length) { const li = document.createElement('li'); li.className = 'empty'; li.textContent = all ? 'Nobody matches.' : 'Loading guests…'; ul.append(li); return; }
+  for (const g of rows.slice(0, 300)) {
+    const li = document.createElement('li'), b = document.createElement('button'); b.type = 'button';
+    const n = document.createElement('span'); n.className = 'nm'; n.textContent = g.name;
+    const c = document.createElement('span'); c.className = 'chips';
+    const chip = (cls, t) => { const x = document.createElement('span'); x.className = 'chip ' + cls; x.textContent = t; c.append(x); };
+    chip(g.paid ? 'paid' : 'due', g.paid ? 'Paid' : 'Not paid'); if (g.in) chip('in', 'In ' + time(g.inAt));
+    const s = document.createElement('span'); s.className = 'sub'; s.textContent = g.nsuId + ' · ' + g.position;
+    b.append(n, c, s); b.onclick = () => openGuest(g.token); li.append(b); ul.append(li);
+  }
+}
+async function refresh() {
+  try { const r = await api('list'); if (r.ok) { setGuests(r.guests); $('sync').textContent = 'Updated ' + time(r.at) + ' · refreshes every 20 s'; say('msg', ''); } }
+  catch (e) { if (e.message !== 'auth') say('msg', 'Offline or the server is busy. Retrying…'); }
+}
+$('q').oninput = render;
+document.querySelectorAll('.filters button').forEach(b => b.onclick = () => { filt = b.dataset.f; document.querySelectorAll('.filters button').forEach(x => x.setAttribute('aria-pressed', x === b)); render(); });
+
+/* ---------- verdict ---------- */
+function paint(g, token) {
+  cur = g ? g.token : null; const band = $('vBand');
+  show('verdict', true); scrollTo(0, 0); say('vMsg', '');
+  if (!g) {
+    band.className = 'none'; $('vWord').textContent = 'Unknown'; $('vNote').textContent = 'This QR is not on the AGM list. Search the guest by name.';
+    ['gName', 'gId', 'gPos', 'gPay', 'gIn'].forEach(i => $(i).textContent = '–'); $('gName').textContent = token ? 'Code ' + token : '–';
+    ['doIn', 'doPay', 'doUndo'].forEach(i => show(i, false)); return;
+  }
+  $('gName').textContent = g.name; $('gId').textContent = g.nsuId; $('gPos').textContent = g.position;
+  $('gPay').textContent = g.paid ? (g.paidAtGate ? 'Paid at the gate' : (g.method || 'Paid')) : 'Not paid' + (g.method ? ' · ' + g.method : '');
+  $('gIn').textContent = g.in ? 'In at ' + time(g.inAt) + (g.by ? ' · by ' + g.by : '') : 'Not yet';
+  if (g.in) { band.className = 'wait'; $('vWord').textContent = 'Already in'; $('vNote').textContent = 'This pass was used at ' + time(g.inAt) + '. Stop and check.'; }
+  else if (g.paid) { band.className = 'go'; $('vWord').textContent = 'Paid'; $('vNote').textContent = 'Registered and paid. Let them in.'; }
+  else { band.className = 'stop'; $('vWord').textContent = 'Not paid'; $('vNote').textContent = 'Registered, but no payment yet. Collect the fee first.'; }
+  show('doIn', !g.in); show('doPay', !g.paid); show('doUndo', g.in);
+  $('doIn').textContent = g.paid ? 'Check in' : 'Check in anyway';
+  if (navigator.vibrate) navigator.vibrate(g.in ? [80, 60, 80] : g.paid ? 60 : [200]);
+}
+async function openGuest(token) {
+  const local = byTok.get(token); paint(local, token);
+  if (!local) $('vWord').textContent = 'Checking…';
+  try { const r = await api('lookup', { token }); if (r.ok) { if (r.guest) upsert(r.guest); paint(r.guest, token); } }
+  catch (e) { if (e.message !== 'auth' && !local) say('vMsg', 'Could not reach the server. Check the internet and scan again.'); }
+}
+async function act(action, btn) {
+  if (!cur) return; btn.disabled = true; say('vMsg', '');
+  try {
+    const r = await api(action, { token: cur });
+    if (!r.ok) { say('vMsg', r.error || 'Not saved.'); return; }
+    upsert(r.guest); paint(r.guest);
+    if (r.already) say('vMsg', 'Someone already checked this pass in.');
+    else say('vMsg', action === 'checkin' ? 'Checked in.' : action === 'markPaid' ? 'Marked paid in the sheet.' : 'Check-in undone.', true);
+  } catch (e) { if (e.message !== 'auth') say('vMsg', 'Not saved: no connection. Try again.'); }
+  finally { btn.disabled = false; }
+}
+$('doIn').onclick = () => act('checkin', $('doIn'));
+$('doPay').onclick = () => act('markPaid', $('doPay'));
+$('doUndo').onclick = () => act('undo', $('doUndo'));
+$('next').onclick = () => { show('verdict', false); history.replaceState(null, '', location.pathname); openScan(); };
+$('toList').onclick = () => { show('verdict', false); history.replaceState(null, '', location.pathname); };
+
+/* ---------- camera scanner ---------- */
+const cv = document.createElement('canvas'), cg = cv.getContext('2d', { willReadFrequently: true });
+let looking = false, lastHit = '';
+async function openScan() {
+  say('camMsg', ''); show('scanner', true);
+  try {
+    stream = await navigator.mediaDevices.getUserMedia({ video: { facingMode: { ideal: 'environment' }, width: { ideal: 1280 } }, audio: false });
+    const v = $('video'); v.srcObject = stream; await v.play(); looking = true; lastHit = ''; tick();
+  } catch (e) { say('camMsg', 'Camera not available. Allow camera access in the browser, or use the Photo button.'); }
+}
+function stopCam() { looking = false; if (stream) stream.getTracks().forEach(t => t.stop()); stream = null; show('scanner', false); }
+function tick() {
+  if (!looking) return;
+  const v = $('video');
+  if (v.readyState >= 2 && window.jsQR) {
+    const s = Math.min(1, 720 / Math.max(v.videoWidth, v.videoHeight)); cv.width = Math.round(v.videoWidth * s); cv.height = Math.round(v.videoHeight * s);
+    cg.drawImage(v, 0, 0, cv.width, cv.height);
+    const r = jsQR(cg.getImageData(0, 0, cv.width, cv.height).data, cv.width, cv.height, { inversionAttempts: 'dontInvert' });
+    if (r && r.data && r.data !== lastHit) {
+      lastHit = r.data; const t = tokenOf(r.data);
+      if (t) { stopCam(); openGuest(t); return; }
+      say('camMsg', 'That QR is not an AGM pass.');
+    }
+  }
+  setTimeout(tick, 120);
+}
+$('scanBtn').onclick = openScan;
+$('closeScan').onclick = stopCam;
+$('shot').onchange = async e => {
+  const f = e.target.files[0]; e.target.value = ''; if (!f) return; say('msg', '');
+  try {
+    const bmp = await createImageBitmap(f), s = Math.min(1, 1400 / Math.max(bmp.width, bmp.height));
+    cv.width = Math.round(bmp.width * s); cv.height = Math.round(bmp.height * s); cg.drawImage(bmp, 0, 0, cv.width, cv.height);
+    const r = jsQR(cg.getImageData(0, 0, cv.width, cv.height).data, cv.width, cv.height, { inversionAttempts: 'attemptBoth' }), t = r && tokenOf(r.data);
+    if (!t) { say('msg', r ? 'That QR is not an AGM pass.' : 'No QR found in the photo. Hold the pass flat, fill the frame, try again.'); return; }
+    openGuest(t);
+  } catch (err) { say('msg', 'Could not read that photo. Try again.'); }
+};
+
+/* ---------- start ---------- */
+function start() {
+  show('loginView', false); show('app', true); $('me').textContent = S.name;
+  render(); refresh(); clearInterval(poll); poll = setInterval(() => { if (!document.hidden) refresh(); }, 20000);
+  const t = tokenOf(location.hash); if (t) openGuest(t);
+}
+addEventListener('hashchange', () => { const t = tokenOf(location.hash); if (S && t) openGuest(t); });
+if (S) start(); else { show('loginView', true); if (tokenOf(location.hash)) say('loginMsg', 'Log in to check this pass.', true); }
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AGM'26 gate pass · NSU Games and Sports Club</title>
+<meta name="description" content="Get your NSUSC AGM'26 gate pass: enter the phone number you registered with and your club position, then download your QR pass.">
+<meta name="theme-color" content="#070b09">
+<link rel="icon" href="assets/icon.png">
+<link rel="stylesheet" href="style.css">
+<style>
+.lead{text-align:center;color:var(--mute);margin:10px auto 0;max-width:420px}
+.when{font:600 17px/1.2 var(--d);letter-spacing:.08em;text-transform:uppercase;color:var(--green)}
+#result .pass{margin-top:20px}
+.pass img{display:block;width:100%;height:auto;border-radius:16px;border:1px solid var(--line);box-shadow:0 24px 60px #000c}
+.pass .row{display:flex;gap:10px;margin-top:12px;flex-wrap:wrap}
+.pass .row>*{flex:1 1 160px}
+.status{display:flex;align-items:center;gap:10px;margin-top:14px;font-size:15px}
+.again{margin-top:18px;text-align:center}
+.again button{min-height:44px;font-size:18px}
+</style>
+</head>
+<body>
+<main class="wrap">
+  <header class="brand">
+    <img src="assets/crest.webp" alt="NSU Games and Sports Club crest" width="124" height="129">
+    <p class="club" id="club">North South University Games and Sports Club</p>
+    <h1 class="metal">AGM’26 Gate Pass</h1>
+    <p class="when" id="when"></p>
+    <p class="lead">Enter the phone number you registered with and your club position. Your QR pass appears here to download and show at the gate.</p>
+  </header>
+
+  <form class="card" id="form" novalidate>
+    <div class="field">
+      <label for="phone">Registered phone number</label>
+      <input id="phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="01XXXXXXXXX" required>
+    </div>
+    <div class="field">
+      <p class="lbl" id="posLbl">Your club position</p>
+      <div class="seg" role="radiogroup" aria-labelledby="posLbl">
+        <input type="radio" name="pos" id="p-seb" value="SEB"><label for="p-seb">Sub EB<small>Sub Executive Body</small></label>
+        <input type="radio" name="pos" id="p-gm" value="GM"><label for="p-gm">GM<small>General Member</small></label>
+        <input type="radio" name="pos" id="p-pm" value="PM"><label for="p-pm">PM<small>Probationary Member</small></label>
+      </div>
+    </div>
+    <button class="full" id="go" type="submit">Get my pass</button>
+    <p class="msg" id="msg" hidden></p>
+  </form>
+
+  <section id="result" hidden aria-live="polite"></section>
+  <p class="again" id="againWrap" hidden><button class="ghost" id="again" type="button">Get another pass</button></p>
+  <p class="muted" style="text-align:center;margin-top:28px">Problems? Ask any NSUSC panel member at the gate.<br>Your phone number is only checked against the registration list and is not shown or stored on this site.</p>
+</main>
+
+<script src="config.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcode-generator/1.4.4/qrcode.min.js"></script>
+<script>
+{
+const C = window.GATE, $ = id => document.getElementById(id);
+$('when').textContent = C.DATE + ' · ' + C.DOORS;
+$('club').textContent = C.CLUB;
+const say = (t, ok) => { $('msg').textContent = t; $('msg').hidden = !t; $('msg').className = 'msg' + (ok ? ' ok' : ''); };
+
+async function api(action, data) {
+  if (!C.API_URL || C.API_URL.indexOf('http') !== 0) throw new Error('The site is not connected yet (API_URL in config.js).');
+  const r = await fetch(C.API_URL, { method: 'POST', body: JSON.stringify(Object.assign({ action }, data)) });
+  if (!r.ok) throw new Error('Server error ' + r.status);
+  return r.json();
+}
+
+/* ---------- pass image ---------- */
+const crest = new Image(); crest.src = 'assets/crest.webp';
+const loaded = Promise.all([
+  new Promise(r => { crest.complete ? r() : (crest.onload = crest.onerror = r); }),
+  document.fonts ? Promise.all(['italic 800 100px "Barlow Condensed"', '600 40px "Barlow Condensed"', '600 30px Manrope'].map(f => document.fonts.load(f))) : 0
+]);
+const passLink = t => new URL('admin.html', location.href).href.split('#')[0] + '#p-' + t;
+
+function fitFont(g, text, weight, family, max, width) {
+  let s = max; do { g.font = `${weight} ${s}px ${family}`; s -= 2; } while (g.measureText(text).width > width && s > 20);
+  return g.font;
+}
+async function drawPass(p) {
+  await loaded;
+  const W = 1080, H = 1620, c = document.createElement('canvas'); c.width = W; c.height = H;
+  const g = c.getContext('2d');
+  // steel wall
+  g.fillStyle = '#070b09'; g.fillRect(0, 0, W, H);
+  const glow = g.createRadialGradient(W / 2, 120, 40, W / 2, 200, 760); glow.addColorStop(0, '#2c7048'); glow.addColorStop(1, 'rgba(7,11,9,0)');
+  g.fillStyle = glow; g.fillRect(0, 0, W, H);
+  for (let x = 0; x < W; x += 54) { g.fillStyle = x % 108 ? '#ffffff08' : '#00000040'; g.fillRect(x, 0, 2, H); }
+  [-1, 1].forEach(s => { const lg = g.createLinearGradient(0, 0, 0, 760); lg.addColorStop(0, '#5fbf7f55'); lg.addColorStop(1, '#5fbf7f00'); g.fillStyle = lg; g.fillRect(W / 2 + s * 150 - 14, 0, 28, 760); });
+  // crest
+  const cw = 270, ch = cw * (crest.naturalHeight || 1199) / (crest.naturalWidth || 1151);
+  if (crest.naturalWidth) { g.shadowColor = '#000'; g.shadowBlur = 40; g.drawImage(crest, (W - cw) / 2, 54, cw, ch); g.shadowBlur = 0; }
+  let y = 54 + ch + 52;
+  g.textAlign = 'center'; g.fillStyle = '#9fb3a6';
+  fitFont(g, C.CLUB.toUpperCase(), '600', '"Barlow Condensed"', 34, W - 140); g.fillText(C.CLUB.toUpperCase(), W / 2, y);
+  y += 112;
+  const metal = g.createLinearGradient(0, y - 110, 0, y); metal.addColorStop(0, '#f7f9f7'); metal.addColorStop(.55, '#b5c1b9'); metal.addColorStop(1, '#eef2ef');
+  const title = (C.EVENT || "AGM'26").replace("'", '’') + ' · GATE PASS';
+  g.fillStyle = metal; fitFont(g, title, 'italic 800', '"Barlow Condensed"', 132, W - 110); g.fillText(title, W / 2, y);
+  // QR plate
+  y += 44; const P = 600, px = (W - P) / 2;
+  g.fillStyle = '#fff'; roundRect(g, px, y, P, P, 28); g.fill();
+  const q = qrcode(0, 'M'); q.addData(passLink(p.token)); q.make();
+  const n = q.getModuleCount(), m = P - 80, k = Math.floor(m / n), off = px + (P - k * n) / 2, oy = y + (P - k * n) / 2;
+  g.fillStyle = '#06100a';
+  for (let r = 0; r < n; r++) for (let x = 0; x < n; x++) if (q.isDark(r, x)) g.fillRect(off + x * k, oy + r * k, k, k);
+  y += P + 96;
+  // name + details
+  g.fillStyle = '#f2f5f3'; fitFont(g, p.name.toUpperCase(), 'italic 800', '"Barlow Condensed"', 92, W - 120); g.fillText(p.name.toUpperCase(), W / 2, y);
+  y += 62; g.fillStyle = '#b9c7be'; g.font = '600 40px "Barlow Condensed"'; g.fillText(`NSU ID ${p.nsuId}  ·  ${p.position.toUpperCase()}`, W / 2, y);
+  y += 70; g.fillStyle = '#5fbf7f'; g.font = '600 38px "Barlow Condensed"'; g.fillText(`${C.DATE.toUpperCase()}  ·  ${C.DOORS.toUpperCase()}`, W / 2, y);
+  g.fillStyle = '#6f8277'; g.font = '500 26px Manrope'; g.fillText('One pass per person. Show this QR at the gate. Do not share it.', W / 2, H - 56);
+  return c;
+}
+function roundRect(g, x, y, w, h, r) { g.beginPath(); g.moveTo(x + r, y); g.arcTo(x + w, y, x + w, y + h, r); g.arcTo(x + w, y + h, x, y + h, r); g.arcTo(x, y + h, x, y, r); g.arcTo(x, y, x + w, y, r); g.closePath(); }
+
+async function show(passes) {
+  const box = $('result'); box.textContent = '';
+  for (const p of passes) {
+    const c = await drawPass(p), url = c.toDataURL('image/png'), file = `NSUSC-AGM26-pass-${p.nsuId}.png`;
+    const wrap = document.createElement('div'); wrap.className = 'pass';
+    const img = new Image(); img.src = url; img.alt = `Gate pass QR for ${p.name}`;
+    const st = document.createElement('p'); st.className = 'status';
+    const chip = document.createElement('span'); chip.className = 'chip ' + (p.paid ? 'paid' : 'due'); chip.textContent = p.paid ? 'Payment received' : 'Payment pending';
+    const t = document.createElement('span'); t.className = 'muted'; t.textContent = p.paid ? 'You are all set. Show the QR at the gate.' : 'You can pay at the gate. Show the QR there.';
+    st.append(chip, t);
+    const row = document.createElement('div'); row.className = 'row';
+    const dl = document.createElement('a'); dl.className = 'btn'; dl.href = url; dl.download = file; dl.textContent = 'Download pass';
+    row.append(dl);
+    if (navigator.canShare) {
+      const blob = await (await fetch(url)).blob(), f = new File([blob], file, { type: 'image/png' });
+      if (navigator.canShare({ files: [f] })) {
+        const sh = document.createElement('button'); sh.className = 'ghost'; sh.type = 'button'; sh.textContent = 'Share / save';
+        sh.onclick = () => navigator.share({ files: [f], title: 'AGM’26 gate pass' }).catch(() => {});
+        row.append(sh);
+      }
+    }
+    wrap.append(img, st, row); box.append(wrap);
+  }
+  box.hidden = false; $('form').hidden = true; $('againWrap').hidden = false;
+  box.scrollIntoView({ behavior: 'smooth', block: 'start' });
+}
+
+$('form').onsubmit = async e => {
+  e.preventDefault(); say('');
+  const phone = $('phone').value.trim(), pos = (document.querySelector('input[name=pos]:checked') || {}).value;
+  if (phone.replace(/\D/g, '').length < 10) { say('Enter the full phone number you registered with, e.g. 01712345678.'); $('phone').focus(); return; }
+  if (!pos) { say('Choose your club position: Sub EB, GM or PM.'); return; }
+  const b = $('go'); b.disabled = true; b.textContent = 'Finding your pass…';
+  try {
+    const r = await api('pass', { phone, position: pos });
+    if (!r.ok) { say(r.error || 'Could not find your registration.'); return; }
+    await show(r.passes);
+  } catch (err) { say(err.message.indexOf('config') >= 0 ? err.message : 'Could not reach the registration list. Check your internet and try again.'); }
+  finally { b.disabled = false; b.textContent = 'Get my pass'; }
+};
+$('again').onclick = () => { $('result').hidden = true; $('result').textContent = ''; $('form').hidden = false; $('againWrap').hidden = true; $('phone').value = ''; document.querySelectorAll('input[name=pos]').forEach(i => i.checked = false); $('phone').focus(); };
+}
+</script>
+</body>
+</html>
