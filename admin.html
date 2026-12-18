@@ -10,11 +10,27 @@
 <link rel="stylesheet" href="style.css">
 <style>
 /* login */
-.gate{position:relative;min-height:100svh;padding:0 0 clamp(28px,6vw,56px)}
-.gate .ph{display:block;width:100%;height:auto;aspect-ratio:6/5;max-height:46svh;object-fit:cover;object-position:50% 10%;-webkit-mask-image:linear-gradient(180deg,#000 82%,transparent);mask-image:linear-gradient(180deg,#000 82%,transparent)}
-.gate .in{width:min(460px,100%);margin:-8px auto 0;padding:0 var(--pad)}
-.gate h1{font-size:clamp(56px,15vw,96px);margin:10px 0 20px}
-#login{max-width:460px}
+.gate{min-height:100svh;display:grid;grid-template-columns:minmax(0,1fr)}
+.gate .art{display:none}
+.gate .side{display:flex;flex-direction:column;justify-content:center;padding:clamp(28px,7vw,64px) var(--pad);background:
+  radial-gradient(70% 34% at 50% 0,#1f6a3d 0,#1f6a3d00 100%),
+  repeating-linear-gradient(90deg,#ffffff0a 0 2px,#ffffff00 2px 58px),#0b0e0d}
+.gate .in{width:min(440px,100%);margin:0 auto}
+.gate .crest{display:block;width:clamp(120px,34vw,160px);height:auto;margin:0 auto 18px;filter:drop-shadow(0 16px 34px #000)}
+.gate .chip2{display:flex;justify-content:center;margin-bottom:10px}
+.gate .chip2>span{display:inline-flex;align-items:center;gap:8px;font:600 12px/1 var(--d);letter-spacing:.2em;text-transform:uppercase;border:1px solid #4fd67a66;color:#c9f5d8;background:#0f2a1a;padding:8px 12px;border-radius:999px}
+.gate h1{font-size:clamp(58px,16vw,92px);text-align:center;color:#fff;margin:0 0 6px}
+.gate .lead{text-align:center;color:#b9c4bf;margin:0 0 24px;font-size:15px}
+.gate .card{background:#151b19;border:1px solid #3a4743;border-top:3px solid var(--volt);box-shadow:0 24px 60px #000a}
+.gate input{background:#0b0e0d;border-color:#46534e}
+.gate .back{display:block;text-align:center;margin-top:18px;color:#b9c4bf;font-size:14px;text-decoration:none}
+.gate .back:hover{color:#fff}
+@media (min-width:900px){
+  .gate{grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr)}
+  .gate .art{display:block;background:#1c1f20 url(assets/banner.jpg) 50% 50%/cover no-repeat;border-right:1px solid var(--line)}
+  .gate .side{background:#0b0e0d}
+  .gate .crest{display:none}
+}
 /* dashboard */
 .top{position:sticky;top:0;z-index:5;background:#0b0e0de6;backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid var(--line);padding:10px var(--pad)}
 .top .in{width:min(820px,100%);margin:0 auto;display:flex;align-items:center;gap:12px}
@@ -82,17 +98,20 @@
 
 <!-- login -->
 <main class="gate" id="loginView">
-  <img class="ph" src="assets/banner-m.jpg" alt="" width="900" height="1250">
-  <div class="in">
-        <p class="kicker">NSUSC · AGM’26 · Staff only</p>
-    <h1 class="metal">Gate<br>control</h1>
+  <div class="art" role="img" aria-label="NSUSC crest and AGM'26 logo"></div>
+  <div class="side"><div class="in">
+    <img class="crest" src="assets/crest.webp" alt="NSU Games and Sports Club crest" width="160" height="167">
+    <p class="chip2"><span><span class="dot" aria-hidden="true"></span>AGM’26 · Staff only</span></p>
+    <h1>Gate control</h1>
+    <p class="lead">Log in to scan passes and check guests in.</p>
     <form class="card" id="login" novalidate>
       <div class="field"><label for="who">Your name or gate</label><input id="who" type="text" autocomplete="nickname" placeholder="e.g. Gate 1 · Rakib"></div>
       <div class="field"><label for="pw">Admin password</label><input id="pw" type="password" autocomplete="current-password" required></div>
       <button class="full arrow" id="loginBtn" type="submit">Log in</button>
       <p class="msg" id="loginMsg" hidden></p>
     </form>
-  </div>
+    <a class="back" href="./">← Back to the pass page</a>
+  </div></div>
 </main>
 
 <!-- dashboard -->
