@@ -4,9 +4,9 @@
 
 /* NSUSC matchday system: pitch black, club green, one electric accent */
 :root{
-  --bg:#050806;--bg2:#0a100c;--panel:#0d1410;--line:#1c2a21;--line2:#2a3c30;
+  --bg:#0b0e0d;--bg2:#101413;--panel:#141918;--line:#232b28;--line2:#323d39;
   --ink:#f1f4f2;--mute:#8fa096;--dim:#5d6e64;
-  --green:#2fa35f;--deep:#123522;--volt:#b8f36b;
+  --green:#2fa35f;--deep:#123522;--volt:#4fd67a;
   --steel:linear-gradient(180deg,#ffffff 0%,#c9d3cc 52%,#f3f6f4 100%);
   --go:#1f9a55;--stop:#d23f31;--wait:#e3a21f;--none:#4a5650;
   --d:"Barlow Condensed","Arial Narrow",system-ui,sans-serif;--t:Manrope,system-ui,sans-serif;
@@ -22,13 +22,13 @@ h1,h2,h3{font-family:var(--d);font-style:italic;font-weight:800;text-transform:u
 .kicker::before{content:"";width:22px;height:2px;background:currentColor}
 
 /* top bar */
-.topbar{position:sticky;top:0;z-index:10;display:flex;align-items:center;gap:12px;padding:10px var(--pad);background:#050806d9;backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.topbar{position:sticky;top:0;z-index:10;display:flex;align-items:center;gap:12px;padding:10px var(--pad);background:#0b0e0dd9;backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
 .topbar img{width:34px;height:auto}
 .topbar .mark{font:800 italic 22px/1 var(--d);letter-spacing:.02em;text-transform:uppercase}
 .topbar .mark small{display:block;font:600 10px/1.2 var(--d);font-style:normal;letter-spacing:.2em;color:var(--mute)}
 .topbar .tag{margin-left:auto;font:600 12px/1 var(--d);letter-spacing:.18em;text-transform:uppercase;border:1px solid var(--line2);padding:7px 10px;border-radius:999px;color:var(--ink);display:flex;align-items:center;gap:7px;white-space:nowrap}
-.dot{width:7px;height:7px;border-radius:50%;background:var(--volt);box-shadow:0 0 0 0 #b8f36b88;animation:pulse 1.8s infinite}
-@keyframes pulse{70%{box-shadow:0 0 0 8px #b8f36b00}100%{box-shadow:0 0 0 0 #b8f36b00}}
+.dot{width:7px;height:7px;border-radius:50%;background:var(--volt);box-shadow:0 0 0 0 #4fd67a88;animation:pulse 1.8s infinite}
+@keyframes pulse{70%{box-shadow:0 0 0 8px #4fd67a00}100%{box-shadow:0 0 0 0 #4fd67a00}}
 
 /* forms */
 .card{position:relative;background:var(--panel);border:1px solid var(--line);border-radius:var(--r);padding:clamp(18px,4vw,28px)}
@@ -47,7 +47,7 @@ input:focus-visible,button:focus-visible,.btn:focus-visible{outline:3px solid va
 .seg input:checked+label{background:var(--volt);border-color:var(--volt);color:#081006}
 .seg input:checked+label small,.seg input:checked+label i{color:#1f3412}
 .seg input:focus-visible+label{outline:3px solid var(--volt);outline-offset:2px}
-button,.btn{appearance:none;border:0;border-radius:var(--r);min-height:56px;padding:12px 20px;font:800 italic 22px/1 var(--d);text-transform:uppercase;letter-spacing:.04em;cursor:pointer;color:#081006;background:var(--volt);display:inline-flex;align-items:center;justify-content:center;gap:10px;text-decoration:none;transition:transform .1s,filter .15s}
+button,.btn{appearance:none;border:0;border-radius:var(--r);min-height:56px;padding:12px 20px;font:800 italic 22px/1 var(--d);text-transform:uppercase;letter-spacing:.04em;cursor:pointer;color:#06120a;background:var(--volt);display:inline-flex;align-items:center;justify-content:center;gap:10px;text-decoration:none;transition:transform .1s,filter .15s}
 button:hover,.btn:hover{filter:brightness(1.06)}
 button:active,.btn:active{transform:translateY(1px)}
 button.ghost,.btn.ghost{background:transparent;color:var(--ink);border:1px solid var(--line2)}
@@ -59,6 +59,6 @@ button[disabled]{opacity:.55;cursor:wait}
 .msg.ok{background:#0f2417;border-left-color:var(--volt);color:#dcf7e4}
 .muted{color:var(--mute);font-size:14px}
 .chip{display:inline-block;white-space:nowrap;font:600 12px/1 var(--d);letter-spacing:.14em;text-transform:uppercase;padding:6px 9px;border-radius:2px;background:#1a261f;color:var(--ink)}
-.chip.paid{background:var(--volt);color:#0b1607}.chip.due{background:var(--stop);color:#fff}.chip.in{background:var(--wait);color:#1c1302}
+.chip.paid{background:var(--volt);color:#06120a}.chip.due{background:var(--stop);color:#fff}.chip.in{background:var(--wait);color:#1c1302}
 [hidden]{display:none!important}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}

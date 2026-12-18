@@ -10,15 +10,13 @@
 <link rel="stylesheet" href="style.css">
 <style>
 /* login */
-.gate{position:relative;min-height:100svh;display:grid;align-content:end;padding:0 var(--pad) clamp(28px,6vw,56px);isolation:isolate;overflow:hidden}
-.gate .ph{position:absolute;inset:0;z-index:-2;width:100%;height:100%;object-fit:cover;object-position:46% 40%;filter:grayscale(.7) contrast(1.1) brightness(.7)}
-.gate::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,#050806aa 0%,#05080633 30%,#050806e6 62%,#050806 100%),linear-gradient(90deg,#0a2a17bb,#0a2a1700 70%)}
-.gate .in{width:min(460px,100%)}
-.gate .crest{width:76px;height:auto;filter:drop-shadow(0 10px 24px #000);margin-bottom:12px}
-.gate h1{font-size:clamp(76px,22vw,140px);margin:12px 0 22px}
+.gate{position:relative;min-height:100svh;padding:0 0 clamp(28px,6vw,56px)}
+.gate .ph{display:block;width:100%;height:auto;aspect-ratio:6/5;max-height:46svh;object-fit:cover;object-position:50% 10%;-webkit-mask-image:linear-gradient(180deg,#000 82%,transparent);mask-image:linear-gradient(180deg,#000 82%,transparent)}
+.gate .in{width:min(460px,100%);margin:-8px auto 0;padding:0 var(--pad)}
+.gate h1{font-size:clamp(56px,15vw,96px);margin:10px 0 20px}
 #login{max-width:460px}
 /* dashboard */
-.top{position:sticky;top:0;z-index:5;background:#050806e6;backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid var(--line);padding:10px var(--pad)}
+.top{position:sticky;top:0;z-index:5;background:#0b0e0de6;backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid var(--line);padding:10px var(--pad)}
 .top .in{width:min(820px,100%);margin:0 auto;display:flex;align-items:center;gap:12px}
 .top img{width:36px;height:auto}
 .top h1{font-size:28px;flex:1;line-height:1}
@@ -40,7 +38,7 @@
 .tools input{flex:1}
 .filters{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:12px}
 .filters button{min-height:40px;font-size:16px;padding:8px 13px;background:transparent;color:var(--ink);border:1px solid var(--line2)}
-.filters button[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:#081006}
+.filters button[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:#06120a}
 #list{list-style:none;margin:0;padding:0;display:grid;gap:0;border-top:1px solid var(--line)}
 #list button{all:unset;box-sizing:border-box;width:100%;cursor:pointer;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:3px 10px;padding:13px 4px;border-bottom:1px solid var(--line)}
 #list button:hover{background:#0b120e}
@@ -84,10 +82,9 @@
 
 <!-- login -->
 <main class="gate" id="loginView">
-  <img class="ph" src="assets/photos/s-team.jpg" alt="" width="640" height="800">
+  <img class="ph" src="assets/banner-m.jpg" alt="" width="900" height="1250">
   <div class="in">
-    <img class="crest" src="assets/crest.webp" alt="NSU Games and Sports Club crest" width="76" height="79">
-    <p class="kicker">NSUSC · AGM’26 · Staff only</p>
+        <p class="kicker">NSUSC · AGM’26 · Staff only</p>
     <h1 class="metal">Gate<br>control</h1>
     <form class="card" id="login" novalidate>
       <div class="field"><label for="who">Your name or gate</label><input id="who" type="text" autocomplete="nickname" placeholder="e.g. Gate 1 · Rakib"></div>

@@ -5,29 +5,25 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>AGM'26 gate pass · NSU Games and Sports Club</title>
 <meta name="description" content="Get your NSUSC AGM'26 gate pass: enter the phone number you registered with and your club position, then download your QR pass.">
-<meta name="theme-color" content="#050806">
+<meta name="theme-color" content="#0b0e0d">
 <link rel="icon" href="assets/icon.png">
-<link rel="preload" href="assets/photos/hero.jpg" as="image">
+<link rel="preload" href="assets/banner-m.jpg" as="image" media="(max-width:759px)">
+<link rel="preload" href="assets/banner.jpg" as="image" media="(min-width:760px)">
 <link rel="stylesheet" href="style.css">
 <style>
-/* hero */
-.hero{position:relative;min-height:min(92svh,860px);display:flex;flex-direction:column;justify-content:flex-end;padding:0 var(--pad) clamp(22px,5vw,48px);overflow:hidden;isolation:isolate;margin-top:-57px;padding-top:90px}
-.hero picture,.hero .ph{position:absolute;inset:0;z-index:-2}
-.hero .ph{width:100%;height:100%;object-fit:cover;object-position:46% 40%;filter:grayscale(.55) contrast(1.12) brightness(.85)}
-.hero::before{content:"";position:absolute;inset:0;z-index:-1;background:
-  linear-gradient(180deg,#050806cc 0%,#05080622 26%,#05080600 44%,#050806bb 72%,#050806 100%),
-  linear-gradient(90deg,#0a2a17cc 0%,#0a2a1700 60%),
-  linear-gradient(0deg,#2fa35f33,#2fa35f33);mix-blend-mode:normal}
-.hero::after{content:"";position:absolute;right:-8vw;top:8%;width:46vw;max-width:560px;aspect-ratio:1;z-index:-1;border:2px solid #b8f36b55;border-radius:50%;pointer-events:none}
-.hero .crest{width:clamp(70px,16vw,110px);height:auto;filter:drop-shadow(0 12px 28px #000);margin-bottom:14px}
-.hero h1{font-size:clamp(108px,33vw,300px);line-height:.8;margin:14px 0 4px -.04em}
-.hero h1 .out{display:block;color:transparent;-webkit-text-stroke:2px var(--ink);font-size:.36em;line-height:.9;letter-spacing:.01em;margin-top:.08em}
-.hero .sub{font:600 clamp(15px,3.6vw,20px)/1.25 var(--d);letter-spacing:.12em;text-transform:uppercase;color:#d5ddd8;margin:12px 0 0;max-width:34ch}
-.meta{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));margin-top:clamp(20px,5vw,34px);border-top:1px solid #ffffff2a}
+/* hero: club banner */
+.hero{position:relative;margin-top:-57px;padding-top:57px;background:#1c1f20}
+.hero picture{display:block}
+.hero picture img{display:block;width:100%;height:auto;aspect-ratio:900/1250;object-fit:cover}
+.hero .cap{position:relative;padding:0 var(--pad) clamp(22px,5vw,44px);margin-top:clamp(-120px,-12vw,-48px);background:linear-gradient(180deg,#0b0e0d00,#0b0e0d 38%)}
+.hero h1{font-size:clamp(40px,10vw,84px);line-height:.9;margin:12px 0 0}
+.hero .sub{font:600 clamp(15px,3.6vw,20px)/1.25 var(--d);letter-spacing:.12em;text-transform:uppercase;color:#cfd6d2;margin:12px 0 0;max-width:40ch}
+.meta{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));margin-top:clamp(20px,5vw,30px);border-top:1px solid #ffffff2a}
 .meta div{padding:12px 12px 0 0}
 .meta div+div{padding-left:12px;border-left:1px solid #ffffff2a}
 .meta dt{font:600 11px/1 var(--d);letter-spacing:.2em;text-transform:uppercase;color:var(--mute)}
 .meta dd{margin:6px 0 0;font:800 italic clamp(19px,5vw,30px)/1 var(--d);text-transform:uppercase}
+@media (min-width:760px){.hero picture img{aspect-ratio:2000/1111}.hero .cap{margin-top:0;padding-top:clamp(18px,3vw,32px)}}
 /* ticker */
 .ticker{overflow:hidden;background:var(--volt);color:#081006;border-block:1px solid #081006}
 .ticker div{display:flex;width:max-content;animation:run 34s linear infinite}
@@ -61,14 +57,16 @@
 .status{display:flex;align-items:center;gap:10px;margin:16px 0 0;font-size:15px;flex-wrap:wrap}
 .again{margin:16px 0 0}
 .again button{min-height:46px;font-size:18px}
-/* frames */
-.frames{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(220px,1fr);gap:10px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:6px;scrollbar-width:none}
-.frames::-webkit-scrollbar{display:none}
-.frames figure{position:relative;margin:0;aspect-ratio:4/5;overflow:hidden;border-radius:var(--r);scroll-snap-align:start;background:var(--panel)}
-.frames img{width:100%;height:100%;object-fit:cover;filter:grayscale(.35) contrast(1.08);transition:filter .4s,transform .6s}
-.frames figure:hover img{filter:none;transform:scale(1.03)}
-.frames figcaption{position:absolute;left:0;right:0;bottom:0;padding:40px 14px 12px;background:linear-gradient(0deg,#050806f0,#05080600);font:800 italic 24px/1 var(--d);text-transform:uppercase}
-.frames figcaption small{display:block;font:600 11px/1 var(--d);font-style:normal;letter-spacing:.2em;color:var(--volt);margin-bottom:6px}
+/* legacy timeline */
+.est{display:flex;align-items:center;gap:clamp(16px,4vw,32px);margin-bottom:22px}
+.est img{width:clamp(84px,18vw,130px);height:auto;filter:drop-shadow(0 14px 30px #000)}
+.est b{display:block;font:800 italic clamp(56px,15vw,120px)/.82 var(--d)}
+.est span{font:600 13px/1.3 var(--d);letter-spacing:.2em;text-transform:uppercase;color:var(--mute)}
+.years{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(118px,1fr));gap:8px}
+.years li{position:relative;padding:12px 12px 10px;border:1px solid var(--line2);border-radius:var(--r);background:linear-gradient(180deg,#1d2322,#121615);font:800 italic 26px/1 var(--d);font-variant-numeric:tabular-nums;box-shadow:inset 0 1px 0 #ffffff14}
+.years li small{display:block;font:600 10px/1 var(--d);font-style:normal;letter-spacing:.2em;color:var(--dim);margin-bottom:6px}
+.years li.now{background:var(--volt);color:#06120a;border-color:var(--volt)}
+.years li.now small{color:#14361f}
 .values{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:1px;background:var(--line);border:1px solid var(--line);margin-top:22px}
 .values div{background:var(--bg);padding:16px}
 .values b{display:block;font:800 italic 26px/1 var(--d);text-transform:uppercase}
@@ -89,16 +87,20 @@ footer .small{grid-column:1/-1;font-size:13px;color:var(--dim)}
 
 <main>
   <section class="hero" aria-labelledby="t">
-    <img class="ph" src="assets/photos/hero.jpg" alt="" width="1400" height="877">
-    <img class="crest" src="assets/crest.webp" alt="NSU Games and Sports Club crest" width="110" height="114">
-    <p class="kicker" id="club">North South University Games and Sports Club</p>
-    <h1 id="t" class="metal">AGM’26<span class="out">Annual General Meeting</span></h1>
-    <p class="sub">Competition. Leadership. Legacy. One night for the whole club.</p>
-    <dl class="meta">
-      <div><dt>Date</dt><dd id="mDate">19 Dec</dd></div>
-      <div><dt>Doors</dt><dd id="mDoors">6:00 PM</dd></div>
-      <div><dt>Entry</dt><dd>QR pass</dd></div>
-    </dl>
+    <picture>
+      <source media="(min-width:760px)" srcset="assets/banner.jpg">
+      <img src="assets/banner-m.jpg" alt="NSUSC crest above the AGM'26 logo, Executive Panel 2025-2026, with every panel from 1996-99 to 2025-26" width="900" height="1250">
+    </picture>
+    <div class="cap">
+      <p class="kicker" id="club">North South University Games and Sports Club</p>
+      <h1 id="t" class="metal">Annual General Meeting 2026</h1>
+      <p class="sub">Competition. Leadership. Legacy. One night for the whole club.</p>
+      <dl class="meta">
+        <div><dt>Date</dt><dd id="mDate">19 Dec</dd></div>
+        <div><dt>Doors</dt><dd id="mDoors">6:00 PM</dd></div>
+        <div><dt>Entry</dt><dd>QR pass</dd></div>
+      </dl>
+    </div>
   </section>
 
   <div class="ticker" aria-hidden="true"><div>
@@ -142,17 +144,35 @@ footer .small{grid-column:1/-1;font-size:13px;color:var(--dim)}
   </section>
 
   <section class="sec" aria-labelledby="h2">
-    <div class="head"><h2 id="h2">The <span class="volt">season</span></h2><span class="no" aria-hidden="true">02</span></div>
-    <div class="frames">
-      <figure><img src="assets/photos/s-football.jpg" alt="NSU footballers chasing the ball" loading="lazy" width="640" height="800"><figcaption><small>On the pitch</small>Football</figcaption></figure>
-      <figure><img src="assets/photos/s-cricket.jpg" alt="NSU women's cricket team celebrating" loading="lazy" width="640" height="800"><figcaption><small>Indoor arena</small>Women’s cricket</figcaption></figure>
-      <figure><img src="assets/photos/s-team.jpg" alt="NSU football squad in a team talk" loading="lazy" width="640" height="800"><figcaption><small>Before kick-off</small>Team talk</figcaption></figure>
-      <figure><img src="assets/photos/s-huddle.jpg" alt="NSU players in a huddle" loading="lazy" width="640" height="800"><figcaption><small>One club</small>Together</figcaption></figure>
+    <div class="head"><h2 id="h2">Our <span class="volt">legacy</span></h2><span class="no" aria-hidden="true">02</span></div>
+    <div class="est">
+      <img src="assets/crest.webp" alt="NSU Games and Sports Club crest" width="130" height="135" loading="lazy">
+      <div><b class="metal">Est. 1995</b><span>18 executive panels · one club</span></div>
     </div>
+    <ol class="years" aria-label="Executive panels">
+      <li><small>Panel</small>1996-99</li>
+      <li><small>Panel</small>2000-01</li>
+      <li><small>Panel</small>2001-03</li>
+      <li><small>Panel</small>2003-05</li>
+      <li><small>Panel</small>2005-06</li>
+      <li><small>Panel</small>2006-07</li>
+      <li><small>Panel</small>2007-08</li>
+      <li><small>Panel</small>2008-09</li>
+      <li><small>Panel</small>2009-10</li>
+      <li><small>Panel</small>2010-12</li>
+      <li><small>Panel</small>2012-13</li>
+      <li><small>Panel</small>2013-14</li>
+      <li><small>Panel</small>2014-16</li>
+      <li><small>Panel</small>2016-17</li>
+      <li><small>Panel</small>2017-19</li>
+      <li><small>Panel</small>2020-22</li>
+      <li><small>Panel</small>2022-25</li>
+      <li class="now"><small>Current panel</small>2025-26</li>
+    </ol>
     <div class="values">
       <div><b>Competition</b><span>Every court, pitch and board.</span></div>
       <div><b>Leadership</b><span>Run by students, for students.</span></div>
-      <div><b>Legacy</b><span>Built season after season.</span></div>
+      <div><b>Legacy</b><span>Built panel after panel.</span></div>
       <div><b>Community</b><span>One club, every sport.</span></div>
     </div>
   </section>
@@ -183,7 +203,7 @@ async function api(action, data) {
 
 /* ---------- pass image ---------- */
 const crest = new Image(); crest.src = 'assets/crest.webp';
-const photo = new Image(); photo.src = 'assets/photos/hero.jpg';
+const photo = new Image(); photo.src = 'assets/banner.jpg';
 const imgReady = im => new Promise(r => { im.complete ? r() : (im.onload = im.onerror = r); });
 const loaded = Promise.all([
   imgReady(crest), imgReady(photo),
@@ -202,42 +222,23 @@ function spaced(g, text, x, y, track) { // letter-spaced label, left aligned
 async function drawPass(p) {
   await loaded;
   const W = 1080, H = 1620, M = 64, c = document.createElement('canvas'); c.width = W; c.height = H;
-  const g = c.getContext('2d'), VOLT = '#b8f36b', MUTE = '#8fa096';
-  g.fillStyle = '#050806'; g.fillRect(0, 0, W, H);
+  const g = c.getContext('2d'), VOLT = '#4fd67a', MUTE = '#8fa096';
+  g.fillStyle = '#0b0e0d'; g.fillRect(0, 0, W, H);
 
-  // --- photo band
+  // --- banner band (crest + AGM'26 from the club banner)
   const PH = 700;
   if (photo.naturalWidth) {
-    const s = Math.max(W / photo.naturalWidth, PH / photo.naturalHeight), iw = photo.naturalWidth * s, ih = photo.naturalHeight * s;
-    g.drawImage(photo, (W - iw) * .46, (PH - ih) * .4, iw, ih);
-    g.globalCompositeOperation = 'saturation'; g.fillStyle = 'rgba(0,0,0,.55)'; g.fillRect(0, 0, W, PH);
-    g.globalCompositeOperation = 'multiply'; g.fillStyle = '#5fa77a'; g.fillRect(0, 0, W, PH);
-    g.globalCompositeOperation = 'source-over';
+    const iw = photo.naturalWidth, ih = photo.naturalHeight, sh = ih * .86, sw = sh * W / PH;
+    g.drawImage(photo, (iw - sw) / 2, ih * .06, sw, sh, 0, 0, W, PH);
   }
-  let gr = g.createLinearGradient(0, 0, 0, PH); gr.addColorStop(0, 'rgba(5,8,6,.85)'); gr.addColorStop(.3, 'rgba(5,8,6,.1)'); gr.addColorStop(.62, 'rgba(5,8,6,.35)'); gr.addColorStop(1, '#050806');
-  g.fillStyle = gr; g.fillRect(0, 0, W, PH);
-  gr = g.createLinearGradient(0, 0, W, 0); gr.addColorStop(0, 'rgba(10,42,23,.8)'); gr.addColorStop(.6, 'rgba(10,42,23,0)'); g.fillStyle = gr; g.fillRect(0, 0, W, PH);
-  // ring accent
-  g.strokeStyle = 'rgba(184,243,107,.35)'; g.lineWidth = 3; g.beginPath(); g.arc(W - 40, 190, 230, 0, Math.PI * 2); g.stroke();
-
-  // header row: crest + club + tag
-  const cw = 118, ch = cw * (crest.naturalHeight || 1199) / (crest.naturalWidth || 1151);
-  if (crest.naturalWidth) { g.shadowColor = '#000'; g.shadowBlur = 30; g.drawImage(crest, M, 52, cw, ch); g.shadowBlur = 0; }
-  g.textAlign = 'left'; g.fillStyle = '#f1f4f2'; g.font = 'italic 800 46px "Barlow Condensed"'; g.fillText('NSUSC', M + cw + 24, 108);
-  g.fillStyle = '#c9d3cc'; g.font = '600 24px "Barlow Condensed"'; spaced(g, 'GAMES & SPORTS CLUB', M + cw + 24, 142, 3.5);
+  const gr = g.createLinearGradient(0, PH - 170, 0, PH); gr.addColorStop(0, 'rgba(11,14,13,0)'); gr.addColorStop(1, '#0b0e0d');
+  g.fillStyle = gr; g.fillRect(0, PH - 170, W, 170);
   // tag pill
-  g.font = '600 24px "Barlow Condensed"'; const tag = 'OFFICIAL GATE PASS'; let tw = 0; for (const ch2 of tag) tw += g.measureText(ch2).width + 3.5;
-  const tx = W - M - tw - 52; g.strokeStyle = 'rgba(255,255,255,.35)'; g.lineWidth = 2; roundRect(g, tx, 84, tw + 52, 50, 25); g.stroke();
-  g.fillStyle = VOLT; g.beginPath(); g.arc(tx + 24, 109, 6, 0, Math.PI * 2); g.fill();
-  g.fillStyle = '#f1f4f2'; spaced(g, tag, tx + 40, 118, 3.5);
-
-  // big title
-  const metal = g.createLinearGradient(0, 330, 0, 590); metal.addColorStop(0, '#ffffff'); metal.addColorStop(.52, '#c9d3cc'); metal.addColorStop(1, '#f3f6f4');
-  g.fillStyle = metal; g.font = 'italic 800 300px "Barlow Condensed"';
-  const title = (C.EVENT || "AGM'26").replace("'", '’');
-  fitFont(g, title, 'italic 800', '"Barlow Condensed"', 300, W - 2 * M); g.fillText(title, M - 8, 580);
-  g.fillStyle = VOLT; g.fillRect(M, 618, 34, 4);
-  g.font = '600 30px "Barlow Condensed"'; spaced(g, 'ANNUAL GENERAL MEETING', M + 50, 630, 5);
+  g.textAlign = 'left'; g.font = '600 24px "Barlow Condensed"'; const tag = 'OFFICIAL GATE PASS'; let tw = 0; for (const ch2 of tag) tw += g.measureText(ch2).width + 3.5;
+  const tx = W - M - tw - 52; g.fillStyle = 'rgba(11,14,13,.6)'; roundRect(g, tx, 40, tw + 52, 50, 25); g.fill();
+  g.strokeStyle = 'rgba(255,255,255,.3)'; g.lineWidth = 2; roundRect(g, tx, 40, tw + 52, 50, 25); g.stroke();
+  g.fillStyle = VOLT; g.beginPath(); g.arc(tx + 24, 65, 6, 0, Math.PI * 2); g.fill();
+  g.fillStyle = '#f1f4f2'; spaced(g, tag, tx + 40, 74, 3.5);
 
   // --- holder block
   let y = 728;
@@ -259,7 +260,7 @@ async function drawPass(p) {
   g.setLineDash([16, 14]); g.strokeStyle = 'rgba(255,255,255,.28)'; g.lineWidth = 3; g.beginPath(); g.moveTo(44, y); g.lineTo(W - 44, y); g.stroke(); g.setLineDash([]);
   g.fillStyle = '#000'; [0, W].forEach(x => { g.beginPath(); g.arc(x, y, 30, 0, Math.PI * 2); g.fill(); });
   // stub panel tint
-  g.fillStyle = '#0b1a11'; g.fillRect(0, y + 30, W, H - y - 30); g.fillStyle = '#000'; [0, W].forEach(x => { g.beginPath(); g.arc(x, y, 30, 0, Math.PI * 2); g.fill(); });
+  g.fillStyle = '#121a16'; g.fillRect(0, y + 30, W, H - y - 30); g.fillStyle = '#000'; [0, W].forEach(x => { g.beginPath(); g.arc(x, y, 30, 0, Math.PI * 2); g.fill(); });
 
   // QR plate (left)
   const P = 500, px = M, py = y + 64;
